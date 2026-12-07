@@ -1,0 +1,59 @@
+<template>
+    <lightning-card icon-name="standard:asset_relationship" variant="base">
+      <div slot="title">
+          Transfer Asset
+      </div>
+      <div slot="actions">
+        <lightning-button 
+          variant="Neutral"
+          label="Refresh" 
+          onclick={handleRefresh} 
+        ></lightning-button>
+      </div>
+      <div slot="footer">
+        <lightning-button 
+          variant="Neutral"
+          label="Transfer"
+          disabled={transferDisabled} 
+          onclick={handleTransfer} 
+        ></lightning-button>
+      </div>
+      <div>
+        <!-- Card Body  -->
+        <lightning-combobox
+          name="transferCountry"
+          label="Country"
+          value={countryValue}
+          placeholder="Select Country..."
+          options={countryOptions}
+          onchange={handleCountryChange}
+          class="slds-p-horizontal_medium"          
+        ></lightning-combobox>
+        
+        <template lwc:if={cityOptions}>
+            <lightning-combobox
+                name="transferCity"
+                label="Cities"
+                value={cityValue}
+                placeholder="Select City..."
+                options={cityOptions}
+                onchange={handleCityChange}
+                class="slds-p-horizontal_medium"           
+            ></lightning-combobox>
+        </template>
+        
+        <template lwc:if={accountData}>
+            <lightning-datatable
+                key-field="accountId"
+                data={accountData}
+                columns={columns}
+                max-row-selection="1"
+                onrowselection={setAccountId}
+                class="slds-p-horizontal_medium"
+            ></lightning-datatable>
+        </template>
+        
+      </div>
+    
+    </lightning-card>
+</template>
