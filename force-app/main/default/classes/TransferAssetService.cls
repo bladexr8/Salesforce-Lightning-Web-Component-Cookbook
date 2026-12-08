@@ -63,9 +63,17 @@ public with sharing class TransferAssetService {
         return accWrappers;
     }
 
+    public static List<AccountWrapper> getAccountWrappers(String selectedCity) {
+        List<AccountWrapper> accounts = new List<AccountWrapper>();
+        for(Account acc : TransferAssetPersistence.getAccountsByCity(selectedCity)) {
+            accounts.add(new AccountWrapper(acc));
+        }
+        return accounts;
+    }
+
     // construct Asset object from Wrapper
-    public static void transferWrap(AssetWrapper wrapper) {
-        Asset ast = new Asset(Id = wrapper.assetId, AccountId = wrapper.accountId);
+    public static void transferAssetWrapper(AssetWrapper wrap) {
+        Asset ast = new Asset(Id = wrap.assetId, AccountId = wrap.accountId);
         TransferAssetPersistence.updateAsset(ast);
     }
 
