@@ -1,0 +1,4 @@
+SELECT Count(Id), BillingCountry
+                FROM Account
+                GROUP BY BillingCountry
+                ORDER BY BillingCountry NULLS FIRST;

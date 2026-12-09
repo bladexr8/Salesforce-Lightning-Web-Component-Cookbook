@@ -12,7 +12,7 @@ public without sharing class TransferAssetPersistence {
     public static List<AggregateResult> getCities(String selectedCountry) {
         return [SELECT Count(Id), BillingCity
                 FROM Account
-                WHERE BillingCity = :selectedCountry
+                WHERE BillingCountry = :selectedCountry
                 GROUP BY BillingCity
                 ORDER BY BillingCity NULLS FIRST];
     }
