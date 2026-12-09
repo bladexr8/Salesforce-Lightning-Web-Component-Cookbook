@@ -3,7 +3,7 @@ import { LightningElement, api, wire } from 'lwc';
 // import Apex Classes
 import returnCountries from '@salesforce/apex/TransferAssetPresentation.returnCountries';
 import returnCities from '@salesforce/apex/TransferAssetPresentation.returnCities';
-import returnAccountWrappers from '@salesforce/apex/TransferAssetPresentation.returnAccounts';
+import returnAccounts from '@salesforce/apex/TransferAssetPresentation.returnAccounts';
 import setAssetWrapper from '@salesforce/apex/TransferAssetPresentation.setAssetWrapper';
 
 import { RefreshEvent } from 'lightning/refresh';
@@ -72,6 +72,51 @@ export default class SpmTransferAsset extends LightningElement {
         } catch (error) {
             this.error = error;
             this.cityOptions = undefined;
+            console.error(error.message);
+        }
+    }
+
+    // handle city change
+    handleCityChange(event) {
+        this.cityValue = event.target.value;
+        this.getAccounts(this.cityValue);
+    }
+
+    // get list of accounts for a city
+    async getAccounts(cityValue) {
+        try {
+            const accounts = await returnAccounts({cityName : cityValue});
+            this.accountData = JSON.parse(accounts);
+            this.error = undefined;
+        } catch (error) {
+            this.accountData = undefined;
+            this.error = error;
+            console.error(error.message);
+        }
+    }
+
+    // set account Id for transfer
+    setAccountId(event) {
+        this.accountValue = event.detail.selectedRows[0].accountId;
+        this.transferDisabled = false;
+    }
+
+    // reset the lwc
+    handleRefresh() {
+        this.countryValue = undefined;
+        this.cityOptions = undefined;
+        this.accountData = undefined;
+        this.transferDisabled = true;
+        this.dispatchEvent(new RefreshEvent());
+    }
+
+    // transfer the asset
+    async handleTransfer() {
+        try {
+            await setAssetWrapper({assetId : this.recordId, accountId : this.accountValue});
+            this.handleRefresh();
+        } catch (error) {
+            this.error = error;
             console.error(error.message);
         }
     }
