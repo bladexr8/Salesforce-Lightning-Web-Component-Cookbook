@@ -1,0 +1,14 @@
+<template>
+    <lightning-card icon-name="utility:events" variant="base">
+      <div slot="title">
+          Asset Residency History
+      </div>
+      <lightning-button label="Refresh" onclick={refreshMap} slot="actions"></lightning-button>
+      <div slot="actions">
+    
+      </div>
+      <div>
+        <lightning-map map-markers={mapMarkers} list-view="hidden"> </lightning-map>
+      </div>
+    </lightning-card>
+</template>

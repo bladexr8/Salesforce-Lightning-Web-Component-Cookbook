@@ -43,12 +43,14 @@ export default class SpmTransferAsset extends LightningElement {
             // console.log('Processing Country Data...');
             // console.log(data);
             this.countryOptions = JSON.parse(data);
+            this.showNotif('Success!', `${this.countryOptions.length} Countries successfully loaded`, 'success');
             this.error = undefined;
         } else if (error) {
             // handle error
             this.error = error;
             this.countryOptions = undefined;
-            console.error(error.message);
+            // console.error(error.message);
+            this.showNotif('There has been an error!', error.message, 'error');
         }  
     }
 
@@ -68,11 +70,13 @@ export default class SpmTransferAsset extends LightningElement {
             const cities = await returnCities({countryName : countryValue});
             // console.log(cities);
             this.cityOptions = JSON.parse(cities);
+            this.showNotif('Success!', `${this.cityOptions.length} Cities from ${countryValue} successfully loaded`, 'success');
             this.error = undefined;
         } catch (error) {
             this.error = error;
             this.cityOptions = undefined;
-            console.error(error.message);
+            // console.error(error.message);
+            this.showNotif('There has been an error!', error.message, 'error');
         }
     }
 
@@ -91,7 +95,8 @@ export default class SpmTransferAsset extends LightningElement {
         } catch (error) {
             this.accountData = undefined;
             this.error = error;
-            console.error(error.message);
+            // console.error(error.message);
+            this.showNotif('There has been an error!', error.message, 'error');
         }
     }
 
@@ -117,8 +122,19 @@ export default class SpmTransferAsset extends LightningElement {
             this.handleRefresh();
         } catch (error) {
             this.error = error;
-            console.error(error.message);
+            // console.error(error.message);
+            this.showNotif('There has been an error!', error.message, 'error');
         }
+    }
+
+    // show a notification
+    showNotif(title, msg, variant) {
+        const evt = new ShowToastEvent({
+            title: title,
+            message: msg,
+            variant: variant
+        });
+        this.dispatchEvent(evt);
     }
 
 }
